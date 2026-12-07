@@ -2,20 +2,15 @@
 
 ## Direction
 
-Bare bones: the Handbook cover from [alialiyev.me](https://alialiyev.me/), one line about what Ali does, and four links (the website, the résumé, email and LinkedIn). Everything else, the achievements, the work history and the contact badges, lives on the website, and the pinned repositories sit under the README. The profile shows a time zone (UTC+4) instead of a location.
+Plain text and a few badges. A short greeting, one line about what Ali does (the same line as the Welcome chapter on [alialiyev.me](https://alialiyev.me/)), and four badge links: the website, the résumé, email and LinkedIn. No large images. The achievements, the work history and the Handbook cover live on the website, and the pinned repositories sit under the README. The profile shows a time zone (UTC+4) instead of a location.
 
 Keep the README's line and the website saying the same thing. If the homepage changes what it says Ali does, change the line here too.
 
-## The cover
+## Badges
 
-GitHub READMEs can't load web fonts or CSS, so the cover is a PNG rendered from `design/handbook.html`. Its alt text carries all of its words. The cover is a full orange panel, so it reads in GitHub's light and dark themes.
+The badges are flat-square [shields.io](https://shields.io/) badges in the website's colours: orange `#C2410C` and LinkedIn blue `#0A66C2`; ink badges were too dark on GitHub's dark theme. They're saved as SVG files in `assets/` rather than linked live, because shields.io and GitHub's image proxy sometimes time out and show a broken image. To change one, download a new badge from shields.io into `assets/` (for example `https://img.shields.io/badge/Email-C2410C?style=flat-square&logo=gmail&logoColor=white`). Simple Icons has no LinkedIn logo, so the LinkedIn badge was made with its logo passed as a base64 SVG data URI in the `logo` parameter.
 
-```sh
-python design/render.py
-```
+## Earlier versions
 
-The script opens `design/handbook.html` in headless Chrome, measures each part, and screenshots it at twice its CSS size into `assets/`. Fonts (Courier Prime and Homemade Apple) load from Google Fonts, so it needs a network connection. Set `CHROME` to a Chrome or Chromium executable if it isn't in the default Windows location. `design/deck-twin-cad.webp` is Ali's own CAD render of the Deck Twin, the same file the website uses.
-
-GitHub caches images by URL, so if a changed cover keeps showing the old version, rename the file and update its reference in `README.md`.
-
-The fuller Handbook README (chapters, achievement rows, history and badges) is in commit e0c7706 if it's ever wanted back.
+- e0c7706: the full Handbook README (cover, chapters, achievement rows, history and contact badges, rendered by `design/render.py`).
+- bf826dc: the Handbook cover with one line and four links.
