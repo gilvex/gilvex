@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile README artwork</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Homemade+Apple&display=block" rel="stylesheet">
+<style>
+  /* Artwork for the GitHub profile README, matching the Handbook homepage
+     on alialiyev.me. render.py screenshots one part at a time (#cover,
+     #achievements, #badge-...), at twice the CSS size. */
+  :root { --ink: #1B1B1B; --accent: #C2410C; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; }
+  body { font-family: 'Courier Prime', 'Courier New', monospace; color: var(--ink); }
+  .part { display: none; }
+  .part.on { display: block; }
+  body.measure .part { display: block; position: absolute; left: 0; top: 0; visibility: hidden; }
+  body.measure .badge { display: inline-flex; }
+
+  /* Cover */
+  #cover { position: relative; width: 880px; height: 400px; overflow: hidden; background: var(--accent); color: #FFFFFF; }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 88px 88px, 88px 88px, 22px 22px, 22px 22px;
+    background-position: -1px -1px;
+  }
+  .art {
+    position: absolute; right: -24px; top: 50%; width: 444px; height: auto;
+    transform: translateY(-50%);
+    filter: grayscale(1) invert(1); mix-blend-mode: screen; opacity: .9;
+  }
+  .cover-text { position: absolute; left: 48px; top: 56px; width: 520px; }
+  h1 { margin: 0; font-size: 46px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+  .sub { margin: 22px 0 0; width: 440px; font-size: 17px; line-height: 1.6; }
+  .hand { display: inline-block; margin: 26px 0 0; font-family: 'Homemade Apple', cursive; font-size: 16px; line-height: 1.9; transform: rotate(-3deg); }
+
+  /* Achievements */
+  /* One image per achievement, so GitHub wraps them two-up on desktop
+     and one per line on phones. */
+  .ach { width: 412px; height: 92px; align-items: center; gap: 16px; padding: 12px 18px 12px 12px; background: var(--ink); color: #FFFFFF; }
+  .ach.on, body.measure .ach { display: flex; }
+  .icon { flex: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; background: var(--accent); }
+  .name { display: block; font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .desc { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: #C9C9C4; }
+
+  /* Badges */
+  .badge { display: none; align-items: stretch; height: 48px; border: 2px solid var(--badge); white-space: nowrap; }
+  .badge.on { display: inline-flex; }
+  .badge.small { height: 36px; }
+  .b-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; background: #FFFFFF; }
+  .small .b-icon { width: 34px; }
+  .b-label { display: inline-flex; align-items: center; padding: 0 18px; background: var(--badge); color: #FFFFFF; font-size: 17px; font-weight: 700; line-height: 1; }
+  .small .b-label { padding: 0 14px; font-size: 19px; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+
+<header id="cover" class="part">
+  <div class="grid"></div>
+  <img class="art" src="deck-twin-cad.webp" alt="">
+  <div class="cover-text">
+    <h1>A Handbook for People I Haven’t Met Yet</h1>
+    <p class="sub">Everything you need to know about working with a full-stack engineer named Ali. Mostly.</p>
+    <p class="hand">— I work on this so it is kinda WIP</p>
+  </div>
+</header>
+
+<div id="achievement-parts"></div>
+
+<span id="badge-yandex" class="badge small" style="--badge:#FC3F1D"><span class="b-icon"><svg width="22" height="22" viewBox="0 0 86 87" fill="none"><circle cx="42.9477" cy="43.7329" r="42.9477" fill="#FC3F1D"/><path d="M49.2806 24.7971H44.9341C37.4829 24.7971 33.7572 28.5227 33.7572 34.1111C33.7572 40.3205 36.241 43.4252 41.8294 47.1508L46.1759 50.2555L33.7572 69.5045H23.8223L35.62 52.1183C28.7898 47.1508 25.0641 42.8042 25.0641 34.7321C25.0641 24.7971 31.8944 17.9668 44.9341 17.9668H57.9737V69.5045H49.2806V24.7971Z" fill="white"/></svg></span><span class="b-label">Yandex</span></span>
+
+<span id="badge-hello" class="badge" style="--badge:#C2410C"><span class="b-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14"/><path d="M3 6L12 13L21 6"/></svg></span><span class="b-label">Say hello →</span></span>
+
+<span id="badge-linkedin" class="badge" style="--badge:#0A66C2"><span class="b-icon"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span class="b-label">LinkedIn</span></span>
+
+<span id="badge-site" class="badge" style="--badge:#1B1B1B"><span class="b-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B1B1B" stroke-width="2" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h8"/></svg></span><span class="b-label">alialiyev.me</span></span>
+
+<script>
+  const achievements = [
+    ['Single Source of Truth', 'Built shared design systems', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
+    ['Always Online', 'Shipped live WebSocket interfaces', 'M13 2L4 14h7l-1 8 9-12h-7l1-8z'],
+    ['Slice by Slice', 'Moved a frontend to Feature-Sliced Design', 'M12 2l9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5'],
+    ['Escaped the Browser', 'Built desktop apps with Tauri', 'M3 5h18v14H3zM3 9h18M6.5 7h.01M9.5 7h.01'],
+    ['Party of Four', 'Led a team of three junior developers', 'M5 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M16 14c3 0 6 2 6 5'],
+    ['Hands Off', 'Replaced manual releases with pipelines', 'M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4'],
+    ['Impossible, Sometimes', 'Accomplished the impossible (sometimes)', 'M12 3l2.7 5.6 6.1.8-4.4 4.2 1.1 6.1L12 16.8l-5.5 2.9 1.1-6.1L3.2 9.4l6.1-.8z'],
+  ];
+  const slug = name => name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '');
+  document.getElementById('achievement-parts').innerHTML = achievements.map(([name, desc, d]) =>
+    `<div id="ach-${slug(name)}" class="part ach"><span class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></span><span><span class="name">${name}</span><span class="desc">${desc}</span></span></div>`
+  ).join('');
+
+  const part = location.hash.slice(1);
+  if (part === 'measure') {
+    // render.py reads these sizes to set each screenshot's window size.
+    document.body.classList.add('measure');
+    document.fonts.ready.then(() => {
+      const sizes = {};
+      document.querySelectorAll('#cover, [id^="ach-"], [id^="badge-"]').forEach(el => {
+        const r = el.getBoundingClientRect();
+        sizes[el.id] = [Math.ceil(r.width), Math.ceil(r.height)];
+      });
+      const pre = document.createElement('pre');
+      pre.id = 'sizes';
+      pre.textContent = JSON.stringify(sizes);
+      document.body.append(pre);
+    });
+  } else if (part) {
+    document.getElementById(part).classList.add('on');
+  }
+</script>
+</body>
+</html>
